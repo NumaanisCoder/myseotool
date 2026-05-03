@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
+/* ── Design tokens (Light Theme) ─────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  --accent-green: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-purple: #8b5cf6;
+  --grid-color: rgba(0, 0, 0, 0.04);
+  --border-subtle: rgba(0, 0, 0, 0.08);
 }
 
+/* ── CSS variables for Tailwind ─────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent-green: var(--accent-green);
+  --color-accent-amber: var(--accent-amber);
+  --color-accent-red: var(--accent-red);
+  --color-accent-purple: var(--accent-purple);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── Background grid pattern ────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-mono-custom { font-family: 'DM Mono', 'Fira Code', monospace; }
+
+/* ── Glass card ─────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* ── Glow effects (Softened for Light Mode) ─────────────────── */
+.glow-green { box-shadow: 0 0 30px rgba(16, 185, 129, 0.1); }
+.glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.1); }
+.glow-red   { box-shadow: 0 0 30px rgba(239, 68, 68, 0.1); }
+
+/* ── Gradient text ──────────────────────────────────────────── */
+.text-gradient-green {
+  background: linear-gradient(135deg, #059669, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animated scanning bar ──────────────────────────────────── */
+@keyframes scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(400%); opacity: 0; }
+}
+.scanning-bar {
+  animation: scan 2s ease-in-out infinite;
+}
+
+/* ── Pulse dot ──────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.4); }
+}
+.pulse-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+
+/* ── Tiptap Editor Prose Styles ─────────────────────────────── */
+.show-heading-highlights h1 { background-color: #ef4444 !important; color: white !important; padding: 2px 6px; border-radius: 4px; }
+.show-heading-highlights h2 { background-color: #f97316 !important; color: white !important; padding: 2px 6px; border-radius: 4px; }
+.show-heading-highlights h3 { background-color: #eab308 !important; color: black !important; padding: 2px 4px; border-radius: 4px; }
+
+.prose-editor {
+  color: var(--text-primary);
+  line-height: 1.75;
+  font-size: 0.9375rem;
+}
+.prose-editor h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin: 1.25rem 0 0.75rem; }
+.prose-editor h2 { font-size: 1.3rem; font-weight: 600; color: var(--text-primary); margin: 1rem 0 0.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.3rem; }
+.prose-editor h3 { font-size: 1.1rem; font-weight: 600; color: var(--text-secondary); margin: 0.875rem 0 0.4rem; }
+.prose-editor p  { margin: 0 0 0.875rem; color: var(--text-secondary); }
+.prose-editor ul, .prose-editor ol { padding-left: 1.5rem; margin-bottom: 0.875rem; color: var(--text-secondary); }
+.prose-editor li { margin-bottom: 0.25rem; }
+.prose-editor strong { color: var(--text-primary); font-weight: 600; }
+.prose-editor em { color: var(--text-secondary); font-style: italic; }
+.prose-editor mark { border-radius: 3px; padding: 1px 2px; }
+.prose-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+.prose-editor:focus { outline: none; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.2); }
